@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Nueva Venta{% endblock %}
+
+{% block content %}
+<div class="container mt-4 fade-in">
+  <div class="card p-4 shadow-lg">
+    <h2 class="fw-bold text-danger mb-4 text-center">🛒 Registrar Nueva Venta</h2>
+
+    <form method="POST" action="{{ url_for('agregar_venta') }}">
+      <div class="mb-3">
+        <label for="producto_id" class="form-label fw-semibold">Producto</label>
+        <select class="form-select form-control-lg border-danger shadow-sm" name="producto_id" id="producto_id" required>
+          <option value="" disabled selected>Selecciona un producto...</option>
+          {% for producto in productos %}
+          <option value="{{ producto.id }}">{{ producto.nombre }} — Stock: {{ producto.stock }} — S/ {{ producto.precio }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="cantidad" class="form-label fw-semibold">Cantidad</label>
+        <input type="number" class="form-control form-control-lg border-danger shadow-sm" id="cantidad" name="cantidad" min="1" required>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-danger btn-lg shadow px-5 py-2">💾 Registrar Venta</button>
+        <a href="{{ url_for('ventas') }}" class="btn btn-outline-secondary btn-lg px-5 py-2 ms-2">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const card = document.querySelector(".card");
+    card.style.transform = "scale(0.9)";
+    setTimeout(() => {
+      card.style.transition = "all 0.4s ease";
+      card.style.transform = "scale(1)";
+    }, 100);
+  });
+</script>
+{% endblock %}

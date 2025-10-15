@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if producto else 'Nuevo' }} Producto{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+  <div class="card shadow-lg p-4 mt-4">
+    <h2 class="fw-bold text-danger mb-4">
+      {{ '✏️ Editar Producto' if producto else '➕ Nuevo Producto' }}
+    </h2>
+
+    <form method="POST">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Nombre</label>
+          <input type="text" name="nombre" class="form-control" required value="{{ producto.nombre if producto else '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Categoría</label>
+          <input type="text" name="categoria" class="form-control" required value="{{ producto.categoria if producto else '' }}">
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Precio (S/)</label>
+          <input type="number" name="precio" step="0.01" class="form-control" required value="{{ producto.precio if producto else '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Stock</label>
+          <input type="number" name="stock" class="form-control" required value="{{ producto.stock if producto else '' }}">
+        </div>
+      </div>
+
+      <div class="text-end">
+        <a href="{{ url_for('productos') }}" class="btn btn-outline-secondary btn-lg">⬅️ Volver</a>
+        <button type="submit" class="btn btn-danger btn-lg shadow">💾 Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

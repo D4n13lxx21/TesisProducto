@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Editar Usuario{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow p-4 fade-in">
+    <h2 class="text-danger fw-bold mb-4 text-center">✏️ Editar Usuario</h2>
+
+    <form method="POST" action="{{ url_for('editar_usuario', id=usuario.id) }}">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Nombre de Usuario:</label>
+        <input type="text" name="username" class="form-control" value="{{ usuario.username }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Contraseña (dejar en blanco si no cambia):</label>
+        <input type="password" name="password" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Rol:</label>
+        <select name="rol" class="form-select" required>
+          <option value="">-- Selecciona un rol --</option>
+          <option value="Administrador" {% if usuario.role == 'Administrador' %}selected{% endif %}>Administrador</option>
+          <option value="Vendedor" {% if usuario.role == 'Vendedor' %}selected{% endif %}>Vendedor</option>
+          <option value="Empleado" {% if usuario.role == 'Empleado' %}selected{% endif %}>Empleado</option>
+        </select>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-danger btn-lg shadow">💾 Guardar Cambios</button>
+        <a href="{{ url_for('usuarios') }}" class="btn btn-secondary btn-lg shadow ms-2">↩️ Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

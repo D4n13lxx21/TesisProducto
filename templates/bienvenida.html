@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Inventario y Ventas - MEGANEGOCIOS INNOVA</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('https://img.freepik.com/foto-gratis/fondo-abstracto-tecnologia-azul-futurista_53876-104051.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            backdrop-filter: blur(2px);
+        }
+        img {
+            width: 180px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin: 10px 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+        }
+        h2 {
+            font-weight: normal;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+        a {
+            text-decoration: none;
+            background-color: #d32f2f;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        a:hover {
+            background-color: #b71c1c;
+            transform: scale(1.05);
+        }
+        footer {
+            position: absolute;
+            bottom: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <img src="{{ url_for('static', filename='img/logo_empresa.png') }}" alt="Logo MEGANEGOCIOS INNOVA">
+    <h1>💼 Sistema de Inventario y Ventas</h1>
+    <h2>Desarrollado por <b>Ing. Daniel Bravo Silva</b></h2>
+    <a href="{{ url_for('login') }}">🔐 Ingresar al Sistema</a>
+
+    <footer>© 2025 | MEGANEGOCIOS INNOVA - Proyecto de Tesis Profesional</footer>
+</body>
+</html>

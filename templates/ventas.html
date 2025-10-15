@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Ventas{% endblock %}
+
+{% block content %}
+<div class="container-fluid fade-in">
+  <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+    <h1 class="fw-bold text-danger">💰 Ventas</h1>
+    <a href="{{ url_for('agregar_venta') }}" class="btn btn-danger shadow btn-lg">➕ Nueva Venta</a>
+  </div>
+
+  {% if ventas %}
+  <div class="card p-4 fade-in">
+    <table class="table table-striped table-hover align-middle text-center">
+      <thead class="table-danger">
+        <tr>
+          <th>ID</th>
+          <th>Fecha</th>
+          <th>Total (S/)</th>
+          <th>Usuario</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for venta in ventas %}
+        <tr>
+          <td>{{ venta.id }}</td>
+          <td>{{ venta.fecha.strftime("%d/%m/%Y %H:%M") }}</td>
+          <td>{{ "%.2f"|format(venta.total) }}</td>
+          <td>{{ venta.usuario.username if venta.usuario else 'N/A' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="alert alert-warning text-center fade-in shadow">
+    No hay ventas registradas aún.
+  </div>
+  {% endif %}
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(".fade-in");
+    elements.forEach((el, index) => {
+      el.style.animationDelay = `${index * 0.15}s`;
+    });
+  });
+</script>
+{% endblock %}

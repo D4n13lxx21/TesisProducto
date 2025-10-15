@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Detalle de Venta #{{ venta.id }}</h2>
+
+<p><strong>Fecha:</strong> {{ venta.fecha.strftime("%Y-%m-%d %H:%M:%S") }}</p>
+<p><strong>Total:</strong> S/ {{ "%.2f"|format(venta.total) }}</p>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio Unitario</th>
+        <th>Subtotal</th>
+    </tr>
+    {% for item in venta.items %}
+    <tr>
+        <td>{{ item.nombre_producto }}</td>
+        <td>{{ item.cantidad }}</td>
+        <td>S/ {{ "%.2f"|format(item.precio_unit) }}</td>
+        <td>S/ {{ "%.2f"|format(item.subtotal) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="{{ url_for('ventas') }}">⬅️ Volver a ventas</a>
+{% endblock %}

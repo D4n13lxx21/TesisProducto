@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+<div class="container-fluid fade-in">
+  <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+    <h1 class="fw-bold text-danger">📑 Reportes</h1>
+  </div>
+
+  <div class="card p-4 text-center shadow-sm fade-in">
+    <p class="text-muted fs-5">Genera reportes de productos y ventas en formato PDF o Excel.</p>
+
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <a href="{{ url_for('reporte_pdf') }}" class="btn btn-danger btn-lg shadow">📄 Ventas (PDF)</a>
+      <a href="{{ url_for('reporte_excel') }}" class="btn btn-success btn-lg shadow">📊 Ventas (Excel)</a>
+    </div>
+
+    <hr class="my-4">
+
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{{ url_for('reporte_productos_pdf') }}" class="btn btn-danger btn-lg shadow">📦 Productos (PDF)</a>
+      <a href="{{ url_for('reporte_productos_excel') }}" class="btn btn-success btn-lg shadow">📈 Productos (Excel)</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
